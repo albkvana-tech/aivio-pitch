@@ -77,7 +77,7 @@ h2{font-size:88px;line-height:1.12;letter-spacing:-.025em}
 .step span{font-size:38px;line-height:1.2;color:var(--text);display:block}
 
 /* 8. Демо + воронка */
-.phone{position:absolute;left:640px;top:108px;width:660px;height:936px;border-radius:72px;padding:18px;background:linear-gradient(160deg,#35324e,#121122);box-shadow:0 0 0 2px rgba(255,255,255,.10),0 0 160px rgba(139,92,246,.35)}
+.phone{position:absolute;left:640px;top:108px;width:860px;height:936px;border-radius:64px;padding:16px;background:linear-gradient(160deg,#35324e,#121122);box-shadow:0 0 0 2px rgba(255,255,255,.10),0 0 160px rgba(139,92,246,.35)}
 .screen{width:100%;height:100%;border-radius:56px;overflow:hidden;background:#0b141a;display:flex;flex-direction:column}
 .wa-head{background:#1f2c34;padding:34px 32px 20px;display:flex;align-items:center;gap:20px}
 .wa-head .av{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -94,7 +94,7 @@ h2{font-size:88px;line-height:1.12;letter-spacing:-.025em}
 .typing i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.8);animation:typ 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes typ{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
-.fn{position:absolute;width:332px;height:118px;border-radius:22px;border:2px solid rgba(167,139,250,.38);background:#171230;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 22px;transition:all .45s;z-index:2}
+.fn{position:absolute;width:300px;height:118px;border-radius:22px;border:2px solid rgba(167,139,250,.38);background:#171230;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px;transition:all .45s;z-index:2}
 .fn b{font-size:31px;line-height:1.1;font-weight:600}
 .fn em{font-style:normal;font-size:30px;font-weight:600;color:var(--violet2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fn.br{border-style:dashed;border-color:rgba(232,121,201,.4)}
@@ -103,14 +103,20 @@ h2{font-size:88px;line-height:1.12;letter-spacing:-.025em}
 .fn.done em{color:var(--mint)}
 .fn.now{border-color:#fff;background:linear-gradient(120deg,#7c3aed,#d926a9);box-shadow:0 0 70px rgba(217,38,169,.75);transform:scale(1.07);z-index:4}
 .fn.now em{color:#fff}
-.nowbar{position:absolute;left:1370px;top:878px;width:1830px;height:150px;display:flex;align-items:center;padding:0 46px;gap:40px}
+.nowbar{position:absolute;left:1550px;top:852px;width:1650px;height:150px;display:flex;align-items:center;padding:0 40px;gap:26px}
 .nowbar div{flex:1}
 .nowbar small{display:block;font-size:30px;color:var(--muted);margin-bottom:4px}
-.nowbar b{font-family:var(--head);font-weight:600;font-size:40px;white-space:nowrap}
+.nowbar b{font-family:var(--head);font-weight:600;font-size:36px;white-space:nowrap}
 .nowbar .arr{flex:none;font-size:56px;color:var(--pink2)}
-.nowbar .fin{flex:none;width:470px;text-align:center;padding:24px 10px;border-radius:24px;font-size:36px;font-weight:600;border:2px solid rgba(255,181,71,.5);color:var(--amber);transition:all .5s}
+.nowbar .fin{flex:none;width:430px;text-align:center;padding:24px 10px;border-radius:24px;font-size:36px;font-weight:600;border:2px solid rgba(255,181,71,.5);color:var(--amber);transition:all .5s}
 .nowbar .fin.ok{border-color:var(--mint);color:#06231d;background:var(--mint);box-shadow:0 0 60px rgba(62,230,196,.5)}
 
+.msg time{display:block;text-align:right;font-size:26px;line-height:1;margin-top:6px;color:rgba(255,255,255,.62)}
+.msg time i{font-style:normal;color:#53bdeb;letter-spacing:-.2em;margin-right:.2em}
+.msg.gap{align-self:center;max-width:100%;background:none;padding:8px 0}
+.msg.gap span{display:inline-block;padding:14px 34px;border-radius:999px;font-size:36px;font-weight:600;color:#ffd78f;background:rgba(255,181,71,.16);border:2px solid rgba(255,181,71,.6)}
+.nowbar .fin.bad{border-color:var(--red);color:#ffb3bf;background:rgba(255,93,115,.16)}
+.nowbar .fin.back{border-color:var(--mint);color:var(--mint)}
 /* 9. Понимает всё */
 .voice{position:absolute;left:640px;top:330px;width:1440px;height:650px;padding:50px 56px}
 .vrow{display:flex;align-items:center;gap:30px;height:130px}
@@ -126,6 +132,33 @@ h2{font-size:88px;line-height:1.12;letter-spacing:-.025em}
 .fmt b{display:block;font-family:var(--head);font-weight:600;font-size:50px;margin-bottom:8px}
 .fmt span{font-size:40px;color:var(--muted)}
 
+.vrow{height:104px}.play{width:100px;height:100px}
+.voice{height:680px;padding:34px 50px}
+.kg{font-size:50px;line-height:1.26;margin-top:16px}.kg.out{margin-top:24px;padding:24px 34px}
+.fmt{height:160px;gap:36px;padding:0 40px}.fmt .ic{width:104px;height:104px}
+.fmt b{font-size:40px;margin-bottom:6px}.fmt span{font-size:38px;color:#fff;white-space:nowrap}
+.chip{position:absolute;left:840px;top:32px;height:54px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:600;padding:0 28px 0 8px;border-radius:999px;background:rgba(23,18,48,.9);border:2px solid rgba(167,139,250,.6);z-index:7}
+.chip i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#8b5cf6,#d926a9)}
+.chip.c2{border-color:rgba(62,230,196,.6)}.chip.c2 i{background:#3ee6c4;color:#06231d}
+.duo{position:absolute;top:350px;width:930px;height:580px;padding:56px 60px;border:2px solid rgba(167,139,250,.6)}
+.duo>i{font-style:normal;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-size:56px;font-weight:600;background:linear-gradient(135deg,#8b5cf6,#d926a9)}
+.duo.k2{border-color:rgba(62,230,196,.6)}.duo.k2>i{background:#3ee6c4;color:#06231d}
+.duo h3{font-size:98px;margin-top:44px;letter-spacing:-.03em;white-space:nowrap}
+.duo p{font-size:56px;line-height:1.3;margin-top:28px}
+.cc{position:absolute;left:640px;top:270px;width:2560px;height:740px;display:grid;grid-template-columns:850px 1fr 600px;overflow:hidden}
+.cch{font-size:42px;font-weight:600;height:100px;display:flex;align-items:center;padding:0 40px;border-bottom:1px solid var(--line)}
+.ccl{border-right:1px solid var(--line)}
+.ccr{display:flex;align-items:center;gap:26px;height:126px;padding:0 36px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ccr.on{background:rgba(139,92,246,.28)}
+.ccr>div{flex:1;min-width:0}.ccr b{display:block;font-size:42px;font-weight:600;line-height:1.15}.ccr div span{display:block;font-size:36px;color:var(--muted);white-space:nowrap}
+.ccr em{font-style:normal;font-size:34px;color:var(--muted)}.ccr u{text-decoration:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#ff3b5c;color:#fff;font-weight:700}
+.chn{width:80px;height:80px;border-radius:22px;display:grid;place-items:center;flex:none;color:#fff}.chn svg{width:50px;height:50px}
+.ccm{display:flex;flex-direction:column}
+.ccb{font-size:42px;line-height:1.3;padding:22px 34px;border-radius:30px;max-width:86%;margin:26px 40px 0}
+.ccb.in{background:#2a2348;align-self:flex-start;border-top-left-radius:8px}.ccb.out{background:linear-gradient(120deg,#6d3fe6,#b4269a);align-self:flex-end;border-top-right-radius:8px}
+.ccw{margin:auto 40px 30px;font-size:36px;color:var(--muted);display:flex;align-items:center;gap:10px}.ccw i{width:12px;height:12px;border-radius:50%;background:var(--violet2);animation:typ 1s infinite}.ccw i:first-of-type{margin-left:12px}.ccw i:nth-of-type(2){animation-delay:.15s}.ccw i:nth-of-type(3){animation-delay:.3s}
+.ccs{border-left:1px solid var(--line);padding:0 50px;display:flex;flex-direction:column;justify-content:space-evenly}
+.ccs span{display:block;font-size:38px;color:var(--muted);margin-bottom:8px}.ccs b{font-size:54px;font-weight:600}
 /* 10. Цифры */
 .fl{position:absolute;left:2250px;width:950px}
 .fl b{font-family:var(--head);font-weight:600;font-size:80px;letter-spacing:-.03em;line-height:1;display:inline-block}
@@ -269,12 +302,12 @@ body.static .hint{display:none}
   </section>
 
   <!-- 3 -->
-  <section class="slide" id="week" data-scene="pulse" data-enter="count">
-    <div class="ttl" style="top:100px">
-      <h2 class="rv d0">Им написали <span class="num grad" data-count="83728" data-dur="7000">83 728</span> раз.<br><span class="gradr">Под какую нагрузку нанимать людей?</span></h2>
+  <section class="slide" id="night" data-scene="heat" data-enter="count">
+    <div class="ttl" style="top:76px">
+      <h2 class="rv d0" style="font-size:84px"><span class="num" data-count="83728" data-dur="6000">83 728</span> обращений.<br><span class="num gradm" data-count="53" data-suffix="%" data-dur="6000">53%</span> — когда офис закрыт.</h2>
     </div>
-    <div class="anc" data-a="plot" style="left:790px;top:420px;width:2410px;height:450px"></div>
-    <aside class="notes">С июня по декабрь этим одиннадцати компаниям написали 83 728 раз. Это все обращения, сложенные по часам недели: от понедельника до воскресенья. Посмотрите на волну. В понедельник в полдень — больше тысячи обращений, в среду в пять утра — 34. Разница в тридцать раз. Под какую нагрузку нанимать людей? Наймёте под пик — ночью они сидят без дела. Наймёте под среднее — днём клиенты ждут. (Данные портала на 15 декабря 2026, 11 компаний. Пик — 1 038, минимум — 34.)</aside>
+    <div class="anc" data-a="grid" style="left:780px;top:350px;width:2420px;height:540px"></div>
+    <aside class="notes">Этим одиннадцати компаниям с июня по декабрь написали 83 728 раз. Вот как эти обращения ложатся на неделю: по строкам дни, по столбцам часы. Жёлтая рамка — офис открыт. Зелёное — офис закрыт. Чем ярче клетка, тем больше людей пишет. 53%, больше половины, приходят, когда отвечать некому. Первая мысль любого руководителя: нанять ещё людей, поставить смены. Давайте посмотрим, чем это заканчивается. (Это сумма за весь период, не за один день. 44 187 из 83 728, портал, 15 декабря 2026. Офис открыт: пн–пт 9:00–18:00, сб и вс 10:00–16:00, как в карте дашборда.)</aside>
   </section>
 
   <!-- 4 -->
@@ -304,114 +337,57 @@ body.static .hint{display:none}
   </section>
 
   <!-- 6 -->
-  <section class="slide" id="night" data-scene="heat" data-enter="count">
-    <div class="ttl" style="top:84px">
-      <h2 class="rv d0" style="font-size:86px"><span class="num gradm" data-count="53" data-suffix="%" data-dur="5000">53%</span> обращений — когда офис закрыт</h2>
-    </div>
-    <div class="anc" data-a="grid" style="left:780px;top:305px;width:2420px;height:600px"></div>
-    <aside class="notes">И даже если днём вы успеваете, есть остальное время. Это те же 83 728 обращений на карте недели. Жёлтая рамка — офис открыт. Зелёное — офис закрыт. Чем ярче клетка, тем больше людей пишет. Зелёного больше: 53%, больше половины обращений приходят, когда отвечать некому. (44 187 из 83 728. Офис открыт: пн–пт 9:00–18:00, сб и вс 10:00–16:00, как в карте дашборда.)</aside>
-  </section>
-
-  <!-- 7 -->
   <section class="slide" id="chan" data-scene="windows">
     <div class="ttl" style="top:400px">
       <h2 class="rv d0" style="font-size:104px">Семь каналов, семь окон.<br><span class="gradr">Ни одной общей картины.</span></h2>
     </div>
-    <aside class="notes">И последняя боль. WhatsApp на одном телефоне, Instagram на другом, почта у третьего сотрудника. Непрочитанные копятся, сообщения теряются. А руководитель не видит целого: кто ответил, кто нет, сколько клиентов ушло.</aside>
+    <aside class="notes">И последняя боль. WhatsApp на одном телефоне, Instagram на другом, почта у третьего сотрудника. Непрочитанные копятся, сообщения теряются. А руководитель не видит целого: кто ответил, кто нет, сколько клиентов ушло. Давайте наведём здесь порядок.</aside>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" id="duo" data-scene="cover">
+    <div class="ttl" style="top:108px"><h2 class="rv d0" style="font-size:104px">Два продукта. <span class="grad">Одна платформа.</span></h2></div>
+    <div class="anc" data-a="core" style="left:1920px;top:640px"></div>
+    <div class="corelogo" style="left:1920px;top:640px;--d:300px"><i class="lg"></i></div>
+    <div class="glass duo k1 rv d1" style="left:640px"><i>1</i><h3>Чат-центр</h3><p>Ваши люди отвечают<br>из одного окна</p></div>
+    <div class="glass duo k2 rv d3" style="left:2270px"><i>2</i><h3>ИИ-бот</h3><p>Отвечает сам и доводит<br>до заявки, 24/7</p></div>
+    <aside class="notes">Наш ответ — AIVIO. Это два продукта на одной платформе. Первый — чат-центр: рабочее место для ваших людей, все каналы в одном окне. Второй — ИИ-бот: он отвечает сам, днём и ночью, и доводит клиента до заявки. Начнём с чат-центра.</aside>
   </section>
 
   <!-- 8 -->
-  <section class="slide" id="solve" data-scene="order">
-    <div class="abs" style="left:640px;top:270px;width:1330px">
-      <div class="huge gradm rv d0" style="font-size:250px">30 сек</div>
-      <h2 class="rv d1" style="margin-top:44px">и клиент получил ответ<br>в любом канале</h2>
-      <h2 class="rv d2" style="margin-top:24px"><span class="grad">24/7, без выходных</span></h2>
+  <section class="slide" id="center" data-scene="none">
+    <div class="chip c1"><i>1</i>Чат-центр</div>
+    <div class="ttl" style="top:108px"><h2 class="rv d0">Чат-центр: <span class="grad">все каналы в одном окне</span></h2></div>
+    <div class="glass cc rv s d1">
+      <div class="ccl">
+        <div class="cch">Диалоги</div>
+        <div class="rv d2"><div class="ccr on"><span class="chn" style="background:linear-gradient(135deg,#f9a13a,#b4269a)"><svg viewBox="0 0 24 24"><use href="#i-ig"/></svg></span><div><b>Айгуль</b><span>Подскажите цену…</span></div><em><u>2</u></em></div></div>
+        <div class="rv d3"><div class="ccr"><span class="chn" style="background:linear-gradient(135deg,#2be06f,#128c4a)"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></span><div><b>Бакыт</b><span>Когда можно приехать?</span></div><em><u>1</u></em></div></div>
+        <div class="rv d4"><div class="ccr"><span class="chn" style="background:linear-gradient(135deg,#37bdf5,#1b8fd0)"><svg viewBox="0 0 24 24"><use href="#i-tg"/></svg></span><div><b>Мария</b><span>Спасибо, жду звонка</span></div><em>14:20</em></div></div>
+        <div class="rv d5"><div class="ccr"><span class="chn" style="background:linear-gradient(135deg,#a78bfa,#6d3fe6)"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg></span><div><b>Гость с сайта</b><span>Есть рассрочка?</span></div><em>14:12</em></div></div>
+        <div class="rv d6"><div class="ccr"><span class="chn" style="background:linear-gradient(135deg,#ffb547,#f27a1a)"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></span><div><b>Отдел закупок</b><span>Запрос на партнёрство</span></div><em>13:58</em></div></div>
+      </div>
+      <div class="ccm">
+        <div class="cch">Айгуль, Instagram</div>
+        <div class="ccb in rv d3">Подскажите цену и есть ли в наличии?</div>
+        <div class="ccb out rv d4">Здравствуйте, Айгуль! Да, в наличии. Отправила вам прайс, какой вариант нравится?</div>
+        <div class="ccb in rv d5">Второй! Как оформить?</div>
+        <div class="ccw rv d6">Алина К. печатает<i></i><i></i><i></i></div>
+      </div>
+      <div class="ccs">
+        <div class="rv d4"><span>Отвечает</span><b>Алина К.</b></div>
+        <div class="rv d5"><span>Категория</span><b>Новая заявка</b></div>
+        <div class="rv d6"><span>Новый канал</span><b class="gradm">за 10 минут</b></div>
+      </div>
     </div>
-    <div class="anc" data-a="core" style="left:2580px;top:560px"></div>
-    <div class="corelogo" style="left:2580px;top:560px;--d:230px"><i class="lg"></i></div>
-    <aside class="notes">Теперь решение. AIVIO собирает все каналы в одно окно и отвечает примерно за 30 секунд. В любом канале, днём, ночью, в выходные. Семь окон превращаются в одно, непрочитанных не остаётся.</aside>
+    <aside class="notes">Чат-центр. WhatsApp, Instagram, Telegram, Facebook, сайт, почта, SMS — всё приходит в одно окно. Оператору не нужно переключаться между телефонами. Видно, кто отвечает этому клиенту, в какой категории диалог и что осталось без ответа. Клиент не потеряется и не получит два разных ответа. Подключить WhatsApp или Instagram к чат-центру — около десяти минут. (Имена и переписка — пример.)</aside>
   </section>
 
   <!-- 9 -->
-  <section class="slide" id="demo" data-scene="funnel" data-enter="demo">
-    <div class="phone rv s d1">
-      <div class="screen">
-        <div class="wa-head"><div class="av"><i class="lg"></i></div><div><b>Ваша компания</b><small>онлайн, 23:47</small></div></div>
-        <div class="wa-body" id="waBody">
-          <div class="msg in" data-t="300" data-n="0">Здравствуйте! Хочу кроссовер в кредит</div>
-          <div class="msg out" data-t="1500" data-n="1">Добрый вечер! Какую комплектацию рассматриваете?</div>
-          <div class="msg in" data-t="2300">Среднюю</div>
-          <div class="msg out" data-t="1400" data-n="2">Отличный выбор! Оформляем на физлицо?</div>
-          <div class="msg in" data-t="1900" data-n="3">Да, на себя</div>
-          <div class="msg out" data-t="1500" data-n="4">Какой первый взнос вам комфортен?</div>
-          <div class="msg in" data-t="2000">Около 30%</div>
-          <div class="msg out" data-t="1400" data-n="5">Оставьте номер, менеджер рассчитает платёж</div>
-          <div class="msg in" data-t="2200" data-n="6">+996 700 123 456</div>
-          <div class="msg out" data-t="1600" data-n="7">Заявка принята ✅ Перезвоним утром до 10:00</div>
-          <div class="typing" id="waTyping"><i></i><i></i><i></i></div>
-        </div>
-      </div>
-    </div>
-    <div class="abs" style="left:1370px;top:112px;width:1830px;text-align:center">
-      <h2 class="rv d0" style="font-size:78px">Клиент пишет ночью.<br><span class="grad">Бот ведёт его по вашей воронке.</span></h2>
-    </div>
-    <div id="fnodes"></div>
-    <div class="glass nowbar rv d3">
-      <div><small>Сейчас</small><b id="nbNow">—</b></div><div class="arr">→</div>
-      <div><small>Дальше</small><b id="nbNext">—</b></div>
-      <div class="fin" id="nbFin">Заявка собирается…</div>
-    </div>
-    <aside class="notes">Как это выглядит. Слева — переписка в WhatsApp, без четверти двенадцать ночи. Справа — реальная воронка из админки AIVIO; числа на блоках — сколько диалогов на этом шаге. Смотрите: клиент пишет, и подсвечивается шаг, на котором он находится, и следующий. Это не просто ChatGPT или Claude, который отвечает что хочет: ИИ идёт по вашему сценарию, шаг за шагом, до заявки. В конце заявка у менеджера. (Клавиша R запускает заново. Переписка — пример.)</aside>
-  </section>
-
-  <!-- 10 -->
-  <section class="slide" id="media" data-scene="media" data-enter="count">
-    <div class="ttl" style="top:108px">
-      <h2 class="rv d0">Понимает голосовые, фото, видео и PDF.<br><span class="grad" style="font-family:var(--font);font-weight:700;font-size:100px;letter-spacing:-.01em">Кыргызча да сүйлөйт.</span></h2>
-    </div>
-    <div class="glass voice rv d1">
-      <div class="vrow"><div class="play"></div><div class="wavebox" data-a="wave"></div><b style="font-size:44px">0:07</b></div>
-      <div class="kg"><small>Клиент, голосовое</small>Саламатсызбы! Кредитке машина алсам болобу?</div>
-      <div class="kg out rv d4"><small>AIVIO отвечает</small>Саламатсызбы! Ооба, болот. Кайсы модель сизди кызыктырат?</div>
-    </div>
-    <div class="glass fmt rv d2" style="top:330px"><div class="ic" data-a="photo"></div><div><b>Фото</b><span>видит, что на снимке</span></div></div>
-    <div class="glass fmt rv d3" style="top:555px"><div class="ic" data-a="doc"></div><div><b>Видео и PDF</b><span>смотрит и читает за вас</span></div></div>
-    <div class="glass fmt rv d4" style="top:780px"><b class="gradm num" style="font-size:104px;margin:0;letter-spacing:-.04em" data-count="18" data-suffix="%" data-dur="4000">18%</b><span style="color:#fff">клиентов пишут<br>на кыргызском</span></div>
-    <aside class="notes">В жизни клиенты пишут не только текстом. Присылают голосовые, фото, видео, документы. AIVIO всё это понимает. И говорит по-кыргызски: почти каждый пятый клиент наших компаний пишет на кыргызском. Бот отвечает на том языке, на котором к нему обратились. (Около 18% по 11 компаниям, расчёт по данным портала.)</aside>
-  </section>
-
-  <!-- 11 -->
-  <section class="slide" id="nums" data-scene="river" data-enter="count">
-    <div class="ttl" style="top:96px">
-      <h2 class="rv d0" style="font-size:104px"><span class="num gradm" data-count="73" data-suffix="%" data-dur="5000">73%</span> диалогов бот ведёт сам</h2>
-    </div>
-    <div class="anc" data-a="river" style="left:1150px;top:290px;width:1060px;height:420px"></div>
-    <div class="abs rv d1" style="left:640px;top:410px;width:470px;text-align:right"><b class="huge num" style="font-size:112px" data-count="83728">83 728</b><p style="font-size:46px;margin-top:14px">обращений</p></div>
-    <div class="fl rv d2" style="top:352px"><b class="gradm num" style="font-size:132px" data-count="61454">61 454</b><span style="font-size:48px">бот ответил без сотрудника</span></div>
-    <div class="fr rv d3" style="top:612px"><b class="num" data-count="13920">13 920</b><span>бот вместе с сотрудником</span></div>
-    <div class="fr rv d4" style="top:694px"><b class="num" data-count="5323">5 323</b><span>только сотрудник</span></div>
-    <div class="fr rv d5" style="top:770px"><b class="num" data-count="3031">3 031</b><span>позже или без ответа</span></div>
-    <div class="glass kp rv d4" style="left:640px;width:1260px"><b class="grad num" data-count="13358">13 358</b><span>заявок собрано</span></div>
-    <div class="glass kp rv d5" style="left:1940px;width:1260px"><b class="gradm">9 из 10</b><span>диалогов с участием бота</span></div>
-    <aside class="notes">Результат на цифрах, по всем одиннадцати компаниям. 83 728 обращений. В 61 454 бот ответил сам, без сотрудника: это 73%. Ещё почти в 14 тысячах бот и сотрудник работали вместе. В итоге бот участвует в девяти диалогах из десяти, и собрано 13 358 заявок. (Данные портала на 15 декабря 2026. 3 031 — это 896 ответов на следующий день и 2 135 без ответа; туда входят «спасибо», «ок» и реакции.)</aside>
-  </section>
-
-  <!-- 12 -->
-  <section class="slide" id="dark" data-scene="radar" data-enter="count">
-    <div class="anc" data-a="dial" style="left:1290px;top:560px"></div>
-    <div class="abs" style="left:2010px;top:150px;width:1190px">
-      <h2 class="rv d0" style="font-size:84px">Вечером и ночью<br>бот собрал</h2>
-      <div class="huge gradm rv d1 num" style="font-size:250px;margin-top:26px" data-count="5482" data-dur="7000">5 482</div>
-      <h2 class="rv d1" style="font-size:84px">заявки</h2>
-      <div class="two rv d3"><div><b class="gradm num" data-count="41" data-suffix="%" data-dur="5000">41%</b><span>всех заявок</span></div><div><b class="gradm num" data-count="92" data-suffix="%" data-dur="5000">92%</b><span>обращений в эти часы<br>ответил бот</span></div></div>
-    </div>
-    <aside class="notes">А теперь вернёмся к ночи. Это сутки по кругу: чем дальше от центра, тем больше клиентов пишет в этот час. Зелёное — до девяти утра и после шести вечера, когда рабочий день закончен. Раньше эти люди ждали утра или уходили. Теперь бот ответил на 92% таких обращений и собрал 5 482 заявки. Это 41% всех заявок. Вот что значит бизнес, который не спит. (Вне рабочих часов 35 993 обращения, бот ответил в 33 203.)</aside>
-  </section>
-
-  <!-- 13 -->
   <section class="slide" id="ops" data-scene="shift" data-enter="count">
+    <div class="chip c1"><i>1</i>Чат-центр</div>
     <div class="ttl" style="top:92px">
-      <h2 class="rv d0">ИИ проверяет <span class="grad">каждый разговор</span> оператора</h2>
+      <h2 class="rv d0">Видно, как работает <span class="grad">каждый оператор</span></h2>
     </div>
     <div class="glass abs rv d1" style="left:640px;top:250px;width:640px;height:760px;text-align:center">
       <div style="font-size:54px;font-weight:600;margin-top:40px">Алина К.</div>
@@ -429,7 +405,95 @@ body.static .hint{display:none}
     <div class="glass mt rv d5" style="left:2264px"><b>2 мин</b><span>средний ответ</span></div>
     <div class="glass mt rv late" style="left:2741px"><b class="gradr">1</b><span>потерянный клиент</span></div>
     <div class="ttl say rv d3" style="top:1024px;font-size:30px">Пример отчёта</div>
-    <aside class="notes">А что там, где работают люди? Это день одного оператора. Каждая точка — один разговор: круг — переписка, ромб — звонок. Чем выше, тем лучше балл. Раньше руководитель слушал два-три звонка на выбор. ИИ читает переписку и слушает звонки, все до одного: это речевая аналитика. Он ставит балл по вашему чек-листу и сразу показывает момент, где потеряли клиента. Видно, как быстро человек отвечает, сколько разговоров провёл и чему его учить. (Имя, баллы и цифры на слайде — пример отчёта.)</aside>
+    <aside class="notes">И ещё чат-центр показывает, как работают ваши люди. Это день одного оператора. Каждая точка — один разговор: круг — переписка, ромб — звонок. Чем выше, тем лучше балл. Раньше руководитель слушал два-три звонка на выбор. Речевая аналитика проверяет все разговоры до одного: ставит балл по вашему чек-листу и показывает момент, где потеряли клиента. Видно, как быстро человек отвечает, сколько разговоров провёл и чему его учить. Это были люди. А теперь — тот, кто работает, когда люди спят. (Имя, баллы и цифры на слайде — пример отчёта.)</aside>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide" id="solve" data-scene="order">
+    <div class="chip c2"><i>2</i>ИИ-бот</div>
+    <div class="abs" style="left:640px;top:270px;width:1330px">
+      <div class="huge gradm rv d0" style="font-size:250px">30 сек</div>
+      <h2 class="rv d1" style="margin-top:44px">и ИИ-бот уже ответил<br>вашему клиенту</h2>
+      <h2 class="rv d2" style="margin-top:24px"><span class="grad">24/7, без выходных</span></h2>
+    </div>
+    <div class="anc" data-a="core" style="left:2580px;top:560px"></div>
+    <div class="corelogo" style="left:2580px;top:560px;--d:230px"><i class="lg"></i></div>
+    <aside class="notes">ИИ-бот. Клиент написал, и примерно через 30 секунд у него есть ответ. В любом канале: днём, ночью, в выходные. Бот не болеет, не уходит в отпуск и не увольняется. Но ответить быстро — это полдела. Посмотрите, как он продаёт.</aside>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide" id="demo" data-scene="funnel" data-enter="demo">
+    <div class="chip c2"><i>2</i>ИИ-бот</div>
+    <div class="phone rv s d1">
+      <div class="screen">
+        <div class="wa-head"><div class="av"><i class="lg"></i></div><div><b>Автоцентр Zeekr</b><small>онлайн 24/7</small></div></div>
+        <div class="wa-body" id="waBody">
+          <div class="msg in" data-n="0">Здравствуйте! Сколько стоит Zeekr 7X?<time>20:07</time></div>
+          <div class="msg out" data-n="1">Добрый вечер! Вас приветствует автоцентр Zeekr 👋<br>Zeekr 7X есть в наличии, белый и графит. Цена $49 000.<br>До 31 декабря спецпредложение: рассрочка 0% на 24 месяца и зимние шины в подарок 🎁<br>Оформляем на вас или на компанию?<time>20:07 <i>✓✓</i></time></div>
+          <div class="msg in" data-n="2">На меня. Дорого, подумаю<time>20:09</time></div>
+          <div class="msg gap" data-n="2" data-s="10" data-now="Клиент молчит" data-next="Написать самому" data-f="Клиент пропал" data-c="bad"><span id="waGap">Клиент молчит 2 часа</span></div>
+          <div class="msg out" data-n="2" data-s="10" data-now="Бот написал сам" data-next="Способ покупки" data-f="Возвращаем клиента" data-c="">Вы смотрели Zeekr 7X 🙂 Вся сумма сразу не нужна: посчитаю платёж под ваш бюджет, пока действует акция. Сколько удобно платить в месяц?<time>22:09 <i>✓✓</i></time></div>
+          <div class="msg in" data-n="3" data-f="Клиент вернулся ✓" data-c="back">До $1 300. А можно по бартеру? Отдам свою Camry, остальное в рассрочку<time>22:14</time></div>
+          <div class="msg out" data-n="3" data-s="11" data-next="Первый взнос">Да, это трейд-ин: ваша машина станет первым взносом. Пришлите VIN-код, год и пробег<time>22:14 <i>✓✓</i></time></div>
+          <div class="msg in" data-n="3" data-s="11" data-next="Первый взнос">JTNB1••••••••4821, 2019 год, 90 000 км<time>22:17</time></div>
+          <div class="msg out" data-n="4">Предварительно оценим Camry в $19 000. Остаётся $30 000: это $1 250 в месяц на 24 месяца, без процентов. Точную сумму назовём после осмотра<time>22:17 <i>✓✓</i></time></div>
+          <div class="msg in" data-n="4" data-s="13" data-now="Акция и документы" data-next="Телефон">Отлично! Какие документы нужны?<time>22:19</time></div>
+          <div class="msg out" data-n="5">Для рассрочки по акции:<br>• паспорт<br>• техпаспорт на Camry<br>• справка о доходах<br>Оставьте номер, менеджер всё подготовит<time>22:19 <i>✓✓</i></time></div>
+          <div class="msg in" data-n="6">+996 700 123 456, лучше утром<time>22:21</time></div>
+          <div class="msg out" data-n="7">Готово, заявка принята ✅ Завтра в 10:00 позвонит менеджер. Ваш расчёт и оценка Camry уже у него<time>22:21 <i>✓✓</i></time></div>
+          <div class="typing" id="waTyping"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="abs" style="left:1550px;top:112px;width:1650px;text-align:center">
+      <h2 class="rv d0" style="font-size:78px">Клиент замолчал.<br><span class="grad">Бот сам вернул его к покупке.</span></h2>
+    </div>
+    <div id="fnodes"></div>
+    <div class="glass nowbar rv d3">
+      <div><small>Сейчас</small><b id="nbNow">—</b></div><div class="arr">→</div>
+      <div><small>Дальше</small><b id="nbNext">—</b></div>
+      <div class="fin" id="nbFin">Заявка собирается…</div>
+    </div>
+    <div class="abs say rv d3" style="left:1550px;width:1650px;top:1012px;text-align:center;font-size:34px">Пример для автоцентра, цены условные</div>
+    <aside class="notes">Вечер. Человек спросил цену, услышал сумму, написал «подумаю» и пропал. Обычно на этом всё и заканчивается. Но через два часа бот сам пишет ему снова и предлагает посчитать платёж. Клиент вернулся! Он хочет отдать свою машину по бартеру, остальное в рассрочку. Бот просит VIN-код, считает первый взнос и платёж, называет документы и берёт номер. Справа воронка из админки AIVIO: видно, на каком шаге клиент и что дальше. Это не просто ChatGPT или Claude, который отвечает что хочет: ИИ идёт по вашему сценарию до заявки. Утром менеджер звонит уже готовому покупателю. (Клавиша R запускает диалог заново, он идёт около 45 секунд. Переписка — пример, машина, цены и условия придуманы. Числа на блоках — сколько диалогов на этом шаге.)</aside>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide" id="media" data-scene="media" data-enter="count">
+    <div class="chip c2"><i>2</i>ИИ-бот</div>
+    <div class="ttl" style="top:96px">
+      <h2 class="rv d0">Понимает голосовые, фото, видео и PDF.<br><span class="grad" style="font-family:var(--font);font-weight:700;font-size:100px;letter-spacing:-.01em">Кыргызча да сүйлөйт.</span></h2>
+    </div>
+    <div class="glass voice rv d1" style="top:326px">
+      <div class="vrow"><div class="play"></div><div class="wavebox" data-a="wave"></div><b style="font-size:44px">0:07</b></div>
+      <div class="kg"><small>Клиент, голосовое</small>Саламатсызбы! Машинаны кредитке алса болобу?</div>
+      <div class="kg out rv d4"><small>AIVIO отвечает</small>Саламатсызбы! Сизди Zeekr автоцентри саламдайт! Ооба, болот: 24 айга чейин, пайызсыз. Кайсы модель сизди кызыктырат: Zeekr 7X же Zeekr 001?</div>
+    </div>
+    <div class="glass fmt rv d2" style="top:326px"><div class="ic"></div><div><b>Фото техпаспорта</b><span>Camry 2019, VIN-код распознан</span></div></div>
+    <div class="glass fmt rv d3" style="top:499px"><div class="ic"></div><div><b>Видео машины</b><span>Царапина на двери, учтём в оценке</span></div></div>
+    <div class="glass fmt rv d4" style="top:672px"><div class="ic"></div><div><b>Справка о доходах.pdf</b><span>Документ подходит для рассрочки</span></div></div>
+    <div class="glass fmt rv d5" style="top:846px"><b class="gradm num" style="font-size:96px;margin:0;letter-spacing:-.04em" data-count="18" data-suffix="%" data-dur="4000">18%</b><span>клиентов пишут на кыргызском</span></div>
+    <div class="ttl say rv d3" style="top:1018px;font-size:34px">Пример для автоцентра</div>
+    <aside class="notes">В жизни клиенты пишут не только текстом. Вот пример автоцентра. Клиент прислал голосовое на кыргызском: можно ли взять машину в кредит. Бот понял, поздоровался от имени автоцентра, ответил на кыргызском и спросил, какая модель интересует. Прислали фото техпаспорта — прочитал данные. Видео машины — заметил царапину. PDF со справкой — проверил. И это важно: почти каждый пятый клиент наших компаний пишет на кыргызском. Бот отвечает на том языке, на котором к нему обратились. (Диалог и документы — пример. 18% — реальные данные, около 18% по 11 компаниям, расчёт по данным портала.)</aside>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide" id="nums" data-scene="river" data-enter="count">
+    <div class="chip c2"><i>2</i>ИИ-бот</div>
+    <div class="ttl" style="top:98px">
+      <h2 class="rv d0" style="font-size:96px"><span class="num gradm" data-count="73" data-suffix="%" data-dur="5000">73%</span> диалогов бот ведёт сам</h2>
+    </div>
+    <div class="ttl say rv d1" style="top:214px;font-size:40px">11 компаний, июнь–декабрь 2026</div>
+    <div class="anc" data-a="river" style="left:1150px;top:290px;width:1060px;height:420px"></div>
+    <div class="abs rv d1" style="left:640px;top:410px;width:470px;text-align:right"><b class="huge num" style="font-size:112px" data-count="83728">83 728</b><p style="font-size:46px;margin-top:14px">обращений</p></div>
+    <div class="fl rv d2" style="top:352px"><b class="gradm num" style="font-size:132px" data-count="61454">61 454</b><span style="font-size:48px">бот ответил без сотрудника</span></div>
+    <div class="fr rv d3" style="top:612px"><b class="num" data-count="13920">13 920</b><span>бот вместе с сотрудником</span></div>
+    <div class="fr rv d4" style="top:694px"><b class="num" data-count="5323">5 323</b><span>только сотрудник</span></div>
+    <div class="fr rv d5" style="top:770px"><b class="num" data-count="3031">3 031</b><span>позже или без ответа</span></div>
+    <div class="glass kp rv d4" style="left:640px;width:833px"><b class="grad num" data-count="13358">13 358</b><span>заявок собрано</span></div>
+    <div class="glass kp rv d5" style="left:1503px;width:833px"><b class="gradm num" data-count="5482">5 482</b><span>из них вечером и ночью</span></div>
+    <div class="glass kp rv d6" style="left:2366px;width:834px"><b class="gradm">9 из 10</b><span>диалогов с участием бота</span></div>
+    <aside class="notes">А теперь результат, по тем же одиннадцати компаниям. Из 83 728 обращений в 61 454 бот ответил сам, без сотрудника: это 73%. Ещё почти в 14 тысячах бот и сотрудник работали вместе. Собрано 13 358 заявок. И 5 482 из них пришли вечером и ночью, когда офис закрыт. Раньше эти люди ждали утра или уходили к конкуренту. (Данные портала на 15 декабря 2026. Вечером и ночью — до 9:00 и после 18:00. 3 031 — это 896 ответов на следующий день и 2 135 без ответа; туда входят «спасибо», «ок» и реакции.)</aside>
   </section>
 
   <!-- 14 -->
@@ -693,18 +757,20 @@ const FX=(function(){
 
     /* схема воронки из админки: рёбра и бегущий импульс */
     funnel(ctx,t,A){
-      const D=window.DEMO;if(!D)return;const N=D.nodes,W1=332,H1=118;const cx=n=>n.x+W1/2,cy=n=>n.y+H1/2;
+      const D=window.DEMO;if(!D)return;const N=D.nodes,W1=300,H1=118;const cx=n=>n.x+W1/2,cy=n=>n.y+H1/2;
       const g=ease((t-.5)/1.4);const M=N.slice(0,10);
       // боковые ветки → заявка
       const bus=N[10].y-31;ctx.setLineDash([10,10]);ctx.lineWidth=4;ctx.strokeStyle='rgba(232,121,201,.55)';ctx.globalAlpha=g;
       ctx.beginPath();ctx.moveTo(cx(N[10]),bus);ctx.lineTo(cx(N[14]),bus);for(let i=10;i<15;i++){ctx.moveTo(cx(N[i]),N[i].y);ctx.lineTo(cx(N[i]),bus)}ctx.moveTo(cx(N[7]),bus);ctx.lineTo(cx(N[7]),N[7].y+H1);ctx.stroke();ctx.setLineDash([]);
+      // активная боковая ветка
+      if(D.s){const q=N[D.s],m=N[D.n];ctx.strokeStyle=D.s===10?'#ffb547':'#3ee6c4';ctx.lineWidth=8;ctx.globalAlpha=g;ctx.beginPath();ctx.moveTo(cx(q),q.y);ctx.lineTo(cx(q),bus);ctx.lineTo(cx(N[7]),bus);ctx.stroke();ctx.globalCompositeOperation='lighter';for(let k=0;k<4;k++){const u=(t*.5+k/4)%1;glow(ctx,D.s===10?'a':'m',lerp(cx(q),cx(N[7]),u),bus,26,.9)}ctx.globalCompositeOperation='source-over'}
       // основной путь
       for(let i=0;i<9;i++){const a=M[i],b=M[i+1];const on=i<D.n;ctx.strokeStyle=on?'#3ee6c4':'rgba(167,139,250,.55)';ctx.lineWidth=on?8:5;ctx.globalAlpha=g;ctx.beginPath();ctx.moveTo(cx(a),cy(a));ctx.lineTo(cx(b),cy(b));ctx.stroke();
         if(on){ctx.globalCompositeOperation='lighter';for(let k=0;k<2;k++){const u=(t*.9+k*.5+i*.3)%1;glow(ctx,'m',lerp(cx(a),cx(b),u),lerp(cy(a),cy(b),u),24,.9)}ctx.globalCompositeOperation='source-over'}}
       // фон: остальные клиенты идут тем же путём
       ctx.globalCompositeOperation='lighter';
       for(let k=0;k<16;k++){const f=((t*.035+k/16)%1)*9,j=Math.floor(f),u=f-j;const a=M[j],b=M[Math.min(9,j+1)];glow(ctx,'p',lerp(cx(a),cx(b),u),lerp(cy(a),cy(b),u)+((k%3)-1)*7,15,.7*g)}
-      if(D.n>=0){const n=M[D.n];glow(ctx,'p',cx(n),cy(n),330,.4+.1*Math.sin(t*3))}
+      if(D.n>=0){const n=N[D.s||D.n];glow(ctx,'p',cx(n),cy(n),330,.4+.1*Math.sin(t*3))}
       ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
     },
 
@@ -761,7 +827,7 @@ const FX=(function(){
       box(ctx,a.x+830,ly-24,50,48,12,'#2ee096',null,g);txt(ctx,'офис закрыт',a.x+902,ly+2,44,'#86f5c6','left',600,null,g);
       [.15,.4,.65,1].forEach((q,i)=>box(ctx,a.x+1370+i*54,ly-24,46,48,10,rgba(GR.map((c,j)=>Math.round(lerp(Z[j],c,q))),1),null,g));txt(ctx,'ярче — больше обращений',a.x+1606,ly+2,40,'rgba(255,255,255,.85)','left',500,null,g);
       [0,3,6,9,12,15,18,21].forEach(h=>txt(ctx,String(h).padStart(2,'0')+':00',a.x+h*cw+6,a.y+a.h+36,42,'#fff','left',600,null,1));
-      txt(ctx,'44 187 из 83 728 обращений, 11 компаний, июнь–декабрь 2026',a.x+a.w/2-70,a.y+a.h+106,40,'rgba(255,255,255,.8)','center',500,null,g);
+      txt(ctx,'Сумма по 11 компаниям за июнь–декабрь 2026',a.x+a.w/2-70,a.y+a.h+112,40,'rgba(255,255,255,.8)','center',500,null,g);
       ctx.globalAlpha=1;
     },
 
@@ -859,19 +925,24 @@ const FX=(function(){
 
 /* ================= воронка: узлы как в админке ================= */
 (function(){
-  const X=c=>1370+c*374.5,Y=r=>322+r*181;
+  const X=c=>1550+c*337.5,Y=r=>322+r*181;
   const M=[['Приветствие','19',0,0],['Модель авто','1 416',1,0],['Физ. или юр. лицо','23',2,0],['Способ покупки','18',3,0],['Первый взнос','1',4,0],
     ['Телефон','2',4,1],['Согласие на звонок','8',3,1],['Заявка','',2,1],['Сообщить менеджеру','',1,1],['Заявка принята','448',0,1],
-    ['Авто с пробегом','36',0,2,'br'],['Трейд-ин','17',1,2,'br'],['Тест-драйв','17',2,2,'br'],['Кредит и акции','783',3,2,'br'],['Передать человеку','16',4,2,'hum']];
+    ['Если клиент молчит','',0,2,'hum'],['Трейд-ин','17',1,2,'br'],['Тест-драйв','17',2,2,'br'],['Кредит и акции','783',3,2,'br'],['Передать человеку','16',4,2,'hum']];
   const box=document.getElementById('fnodes');
   const nodes=M.map((m,i)=>{const d=document.createElement('div');d.className='fn '+(m[4]||'');d.style.left=X(m[2])+'px';d.style.top=Y(m[3])+'px';d.innerHTML='<b>'+m[0]+'</b>'+(m[1]?'<em>'+m[1]+'</em>':'');box.appendChild(d);return{x:X(m[2]),y:Y(m[3]),name:m[0],el:d}});
-  window.DEMO={nodes,n:-1,set(n){this.n=n;nodes.slice(0,10).forEach((q,i)=>{q.el.classList.toggle('done',i<n||(n===9&&i===9));q.el.classList.toggle('now',i===n&&n<9)});
-    document.getElementById('nbNow').textContent=n<0?'Ждём клиента':nodes[n].name;document.getElementById('nbNext').textContent=n>=9?'Звонок утром':nodes[n+1].name}};
+  const $=i=>document.getElementById(i);
+  window.DEMO={nodes,n:-1,s:0,used:new Set(),set(n,s,now,next){this.n=n;this.s=s||0;if(n<0)this.used.clear();if(s)this.used.add(s);
+    nodes.forEach((q,i)=>{const main=i<10;q.el.classList.toggle('done',main?(i<n||(n===9&&i===9)||(!!s&&i===n)):(this.used.has(i)&&i!==s));q.el.classList.toggle('now',main?(!s&&i===n&&n<9):i===s)});
+    $('nbNow').textContent=now||(n<0?'Ждём клиента':nodes[s||n].name);$('nbNext').textContent=next||(n>=9?'Звонок в 10:00':nodes[n+1].name)},
+    status(t,c){const f=$('nbFin');f.textContent=t;f.className='fin '+(c||'')},
+    from(m){const d=m.dataset;if(d.n!=null)this.set(+d.n,+(d.s||0),d.now,d.next);if(d.f)this.status(d.f,d.c)}};
   const wb=document.querySelector('.wavebox');let h='';for(let i=0;i<46;i++){const a=Math.round(22+96*Math.abs(Math.sin(i*.53)*Math.cos(i*.21+.4)));h+='<rect x="'+(i*20)+'" y="'+(60-a/2)+'" width="11" height="'+a+'" rx="5.5" fill="'+(i<30?'#c4b5fd':'#6b5f95')+'"><animate attributeName="opacity" values="1;.55;1" dur="1.4s" begin="'+(i*.06).toFixed(2)+'s" repeatCount="indefinite"/></rect>'}
   wb.innerHTML='<svg width="100%" height="120" viewBox="0 0 920 120" preserveAspectRatio="none">'+h+'</svg>';
   const ic=document.querySelectorAll('.fmt .ic');const s='fill="none" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
   ic[0].innerHTML='<svg viewBox="0 0 100 100" '+s+'><rect x="6" y="16" width="88" height="68" rx="12"/><circle cx="70" cy="36" r="7"/><path d="M8 74l26-28 20 20 12-11 26 24"/></svg>';
-  ic[1].innerHTML='<svg viewBox="0 0 100 100" '+s+'><path d="M18 8h40l24 24v60H18z"/><path d="M58 8v24h24"/><path d="M41 46l22 13-22 13z" fill="#c4b5fd"/></svg>';
+  ic[1].innerHTML='<svg viewBox="0 0 100 100" '+s+'><rect x="4" y="22" width="64" height="56" rx="12"/><path d="M68 44l26-15v42L68 56"/></svg>';
+  ic[2].innerHTML='<svg viewBox="0 0 100 100" '+s+'><path d="M18 8h40l24 24v60H18z"/><path d="M58 8v24h24"/><path d="M34 52h32M34 68h32"/></svg>';
 })();
 
 /* ================= навигация ================= */
@@ -906,20 +977,21 @@ const FX=(function(){
       (function step(t){const p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,2);el.textContent=f(to*e);
         if(p<1&&root.classList.contains('active')&&id===enterT)requestAnimationFrame(step);else if(id===enterT)el.textContent=f(to)})(t0)});
   }
-  function demo(root,instant){
-    const body=document.getElementById('waBody'),msgs=[...body.querySelectorAll('.msg')],typing=document.getElementById('waTyping'),fin=document.getElementById('nbFin'),D=window.DEMO;
-    msgs.forEach(m=>m.classList.remove('show','vis'));typing.classList.remove('show');fin.classList.remove('ok');fin.textContent='Заявка собирается…';D.set(-1);
-    const done=()=>{D.set(9);fin.classList.add('ok');fin.textContent='Заявка у менеджера ✓'};
-    if(instant){msgs.forEach(m=>m.classList.add('show','vis'));
-      if(/[?&]mid/.test(location.search)){msgs.forEach((m,i)=>{if(i>5)m.classList.remove('show','vis')});D.set(4);return}
-      done();return}
-    let t=1500;
-    msgs.forEach((m,i)=>{const wait=+m.dataset.t;
-      if(m.classList.contains('out'))later(()=>{typing.classList.add('show');body.appendChild(typing)},t+200);
-      t+=wait*1.15;later(()=>{typing.classList.remove('show');m.classList.add('show');body.insertBefore(m,typing);
-        requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('vis')));
-        if(m.dataset.n!=null)D.set(+m.dataset.n);
-        if(i===msgs.length-1){later(()=>D.set(8),900);later(done,1900)}},t)});
+  const MID=5; // сообщение «клиент вернулся»
+  function demo(root,instant,part){
+    const body=document.getElementById('waBody'),msgs=[...body.querySelectorAll('.msg')],typing=document.getElementById('waTyping'),gap=document.getElementById('waGap'),D=window.DEMO;
+    msgs.forEach(m=>m.classList.remove('show','vis'));typing.classList.remove('show');D.set(-1);D.status('Заявка собирается…');gap.textContent='Клиент молчит 2 часа';
+    const done=()=>{D.set(9);D.status('Заявка принята ✓','ok')};
+    if(instant){const mid=part==='mid'||/[?&]mid/.test(location.search);
+      msgs.forEach((m,i)=>{if(!mid||i<=MID){m.classList.add('show','vis');D.from(m)}});if(!mid)done();return}
+    let t=1300;
+    msgs.forEach((m,i)=>{const out=m.classList.contains('out'),len=m.textContent.length;
+      if(out){later(()=>{body.appendChild(typing);typing.classList.add('show')},t);t+=1100}
+      later(()=>{typing.classList.remove('show');body.insertBefore(m,typing);m.classList.add('show');
+        requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('vis')));D.from(m)},t);
+      if(m.classList.contains('gap')){for(let k=0;k<=24;k++)later(()=>{const q=k*5;gap.textContent='Клиент молчит '+(q<60?q+' мин':(q<120?'1 ч '+(q-60)+' мин':'2 часа'))},t+k*130);t+=4100}
+      else t+=700+len*(out?23:27);
+      if(i===msgs.length-1){later(()=>D.set(8),t-900);later(done,t+300)}});
   }
   function ops(root,instant){
     const bars=[...root.querySelectorAll('[data-w]')];
@@ -960,6 +1032,7 @@ const FX=(function(){
   async function printAll(){
     document.body.classList.add('print');
     slides.forEach(s=>s.classList.add('active'));
+    {const s=document.getElementById('demo');demo(s,true,'mid');const c=s.cloneNode(true);c.dataset.mid=DEMO.n+','+DEMO.s;c.removeAttribute('data-enter');c.querySelectorAll('[id]').forEach(e=>{if(e.id!=='fnodes')e.removeAttribute('id')});s.before(c);slides.splice(slides.indexOf(s),0,c)}
     slides.forEach(s=>{const h=s.dataset.enter;if(h)hooks[h](s,true)});
     try{await document.fonts.ready}catch(e){}
     await Promise.all(FX.iconLoads);
@@ -970,7 +1043,7 @@ const FX=(function(){
       x.fillStyle='#06040d';x.fillRect(0,0,3840,1080);
       const rg=x.createRadialGradient(1920,640,0,1920,640,1500);rg.addColorStop(0,'rgba(139,92,246,.18)');rg.addColorStop(1,'rgba(139,92,246,0)');x.fillStyle=rg;x.fillRect(0,0,3840,1080);
       FX.bg(x,0,3,true);FX.sides(x,3);
-      const sc=FX.scenes[s.dataset.scene];
+      const sc=FX.scenes[s.dataset.scene];if(s.dataset.mid){const q=s.dataset.mid.split(',');DEMO.n=+q[0];DEMO.s=+q[1]}else{DEMO.n=9;DEMO.s=0}
       if(sc){x.save();try{sc(x,14,FX.anchors(s,1))}catch(e){console.error(e)}x.restore()}
     });
   }
