@@ -73,7 +73,10 @@ h2{font-size:100px;line-height:1.06;letter-spacing:-.025em}
 .presenter{position:absolute;left:200px;bottom:84px;font-size:30px;color:var(--muted);z-index:6}
 .presenter b{color:var(--text);font-weight:600}
 .corelogo{position:absolute;width:0;height:0}
-.corelogo .lg{position:absolute;left:-80px;top:-80px;width:160px;height:160px;filter:drop-shadow(0 0 40px rgba(232,121,201,.8)) brightness(1.25)}
+.corelogo{--d:300px}
+.corelogo::before{content:"";position:absolute;width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff 0 58%,#f1e8ff 82%,#d9c4ff 100%);box-shadow:0 0 50px rgba(214,180,255,.75),0 0 140px rgba(192,100,255,.5)}
+.corelogo .lg{position:absolute;width:calc(var(--d)*.86);height:calc(var(--d)*.86);left:calc(var(--d)*-.43);top:calc(var(--d)*-.43)}
+.corelogo.xl{--d:470px}
 
 /* боль: индикатор */
 .pains{display:flex;gap:14px;margin-bottom:40px}
@@ -261,7 +264,7 @@ body.static .hint{display:none}
       <p class="sub rv d2">ИИ-колл-центр: бот, чат-центр и аналитика в одной платформе</p>
     </div>
     <div class="anc" data-a="core" style="left:2780px;top:540px"></div>
-    <div class="corelogo" style="left:2780px;top:540px"><i class="lg"></i></div>
+    <div class="corelogo xl" style="left:2780px;top:540px"><i class="lg"></i></div>
     <div class="presenter rv d3"><b>Нурпери Алыбекова</b> · AIVIO by Adam Tech</div>
     <aside class="notes">Добрый день! Меня зовут Нурпери Алыбекова, я из Adam Tech. Сегодня расскажу про AIVIO — ИИ-колл-центр. Главная мысль одна: заявок может становиться больше, а штат — оставаться тем же.</aside>
   </section>
@@ -330,7 +333,7 @@ body.static .hint{display:none}
       <h2 class="rv d2" style="font-size:78px;margin-top:40px">ответ в любом канале.<br><span class="gradm">24/7, без выходных.</span></h2>
     </div>
     <div class="anc" data-a="core" style="left:2760px;top:540px"></div>
-    <div class="corelogo" style="left:2760px;top:540px"><i class="lg"></i></div>
+    <div class="corelogo" style="left:2760px;top:540px;--d:216px"><i class="lg"></i></div>
     <aside class="notes">AIVIO собирает все каналы в одно окно. Бот отвечает в среднем за 5 секунд, в любом канале, круглосуточно и без выходных. Непрочитанных больше нет.</aside>
   </section>
 
@@ -472,7 +475,7 @@ body.static .hint{display:none}
       <div class="live rv d6"><i></i><b>14</b> ботов работают прямо сейчас</div>
     </div>
     <div class="anc" data-a="hub" style="left:2800px;top:540px"></div>
-    <div class="corelogo" style="left:2800px;top:540px"><i class="lg" style="left:-55px;top:-55px;width:110px;height:110px"></i></div>
+    <div class="corelogo" style="left:2800px;top:540px;--d:210px"><i class="lg"></i></div>
     <aside class="notes">AIVIO — наш собственный продукт. Разработка, внедрение и поддержка — одна команда Adam Tech здесь, в Кыргызстане. Данные остаются в стране, проведён аудит безопасности. Интегрируемся с Битрикс24, amoCRM, 1С и вашими системами. Запуск под ключ — от 36 часов до 7 дней, и гарантия возврата денег в первый месяц. Прямо сейчас работают 14 ботов.</aside>
   </section>
 
@@ -506,7 +509,7 @@ body.static .hint{display:none}
       <div class="contacts rv d4"><div>☏ +996 506 247 365</div><div>adamtech.dev</div><div>office@adamtech.dev</div></div>
     </div>
     <div class="anc" data-a="core" style="left:2950px;top:540px"></div>
-    <div class="corelogo" style="left:2950px;top:540px"><i class="lg"></i></div>
+    <div class="corelogo xl" style="left:2950px;top:540px"><i class="lg"></i></div>
     <aside class="notes">Итог простой: обрабатывайте каждую заявку — без расширения штата и лишних расходов на сотрудников. Предлагаю демо на ваших реальных заявках: 30 минут. Мои контакты на экране. Спасибо!</aside>
   </section>
 
@@ -637,8 +640,8 @@ const FX=(function(){
 
   const scenes={
     none(){},
-    cover(ctx,t,A){core(ctx,t,A.core.x,A.core.y,250)},
-    final(ctx,t,A){core(ctx,t,A.core.x,A.core.y,270)},
+    cover(ctx,t,A){core(ctx,t,A.core.x,A.core.y,310)},
+    final(ctx,t,A){core(ctx,t,A.core.x,A.core.y,310)},
 
     growth(ctx,t,A){
       const b=A.chart;const x0=b.x,y0=b.y,w=b.w,h=b.h;
