@@ -287,6 +287,10 @@ body.static .hint{display:none}
 .wac.good li i{background:rgba(62,230,196,.22);color:#8ff5cf}
 .wac.bad .wat{animation:wablock 2.4s ease-in-out infinite}
 @keyframes wablock{0%,100%{filter:none}50%{filter:drop-shadow(0 0 26px rgba(255,59,92,.9))}}
+#sndBtn{position:fixed;right:18px;bottom:16px;z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid rgba(196,181,253,.4);background:rgba(23,18,48,.8);color:#fff;font-size:22px;cursor:pointer;opacity:.55;transition:opacity .3s}
+#sndBtn:hover{opacity:1}
+#sndBtn.off{opacity:.9}
+body.static #sndBtn,body.print #sndBtn{display:none}
 </style>
 </head>
 <body>
@@ -612,6 +616,7 @@ body.static .hint{display:none}
 
 <div id="notesPanel"></div>
 <div id="black"></div>
+<button id="sndBtn" title="Звук (M)">🔊</button>
 
 <script>
 /* ================= 3D-движок: своя перспективная проекция на Canvas 2D ================= */
@@ -1039,9 +1044,9 @@ const FX=(function(){
 
 /* ================= звук: тихие синтезированные эффекты, M — вкл/выкл ================= */
 const SND=(function(){
-  let ac=null,master=null,on=true;const VOL=.4;
+  let ac=null,master=null,an=null,on=true,lastCount=0;const VOL=.4;
   function A(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ac=new AC();master=ac.createGain();master.gain.value=VOL;
-      const cp=ac.createDynamicsCompressor();cp.threshold.value=-24;master.connect(cp);cp.connect(ac.destination)}
+      const cp=ac.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=4;an=ac.createAnalyser();an.fftSize=2048;master.connect(cp);cp.connect(an);an.connect(ac.destination)}
     if(ac.state==='suspended')ac.resume();return ac}
   function tone(f,d,o){o=o||{};if(!on)return;const a=A();if(!a)return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();
     os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.slide)os.frequency.exponentialRampToValueAtTime(f*o.slide,t+d);
@@ -1052,18 +1057,19 @@ const SND=(function(){
     f.frequency.setValueAtTime(o.f0||300,t);f.frequency.exponentialRampToValueAtTime(o.f1||2400,t+d);const g=a.createGain();const v=o.v==null?.25:o.v;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.35);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+d)}
   const S={
-    whoosh:(at)=>noise(.55,{at,v:.18,f0:260,f1:2600}),
-    chime:(at=0)=>[1046,1318,1568].forEach((f,i)=>tone(f,1.1,{at:at+i*.09,v:.12})),
-    success:(at=0)=>[523,659,784,1046].forEach((f,i)=>tone(f,.8,{at:at+i*.1,v:.14,type:'triangle'})),
-    pop:(at=0)=>tone(760,.13,{at,v:.28,slide:1.6}),
-    send:(at=0)=>tone(980,.11,{at,v:.2,slide:.62}),
-    ping:(at=0,k=0)=>tone(1180+k*90,.3,{at,v:.13}),
-    tick:(at=0)=>tone(2400,.03,{at,v:.1,type:'square'}),
-    soft:(at=0)=>tone(420,.18,{at,v:.12,type:'triangle'}),
-    error:(at=0)=>{tone(196,.32,{at,v:.16,type:'sawtooth',slide:.85});tone(165,.4,{at:at+.16,v:.13,type:'sawtooth',slide:.85})},
-    bass:(at=0)=>tone(68,1.4,{at,v:.38,slide:.7}),
-    rise:(at=0,d=1.6)=>tone(220,d,{at,v:.1,slide:4,type:'triangle',att:.3}),
-    sparkle:(at=0,n=6)=>{for(let i=0;i<n;i++)tone(1400+((i*7)%6)*220,.35,{at:at+i*.09,v:.06})}
+    whoosh:(at=0)=>{noise(.5,{at,v:1.6,f0:500,f1:3800,q:.5});tone(180,.45,{at,v:.35,slide:2.2,att:.12})},
+    chime:(at=0)=>[1046,1318,1568].forEach((f,i)=>tone(f,1.1,{at:at+i*.09,v:.4})),
+    success:(at=0)=>[523,659,784,1046].forEach((f,i)=>tone(f,.8,{at:at+i*.1,v:.42,type:'triangle'})),
+    pop:(at=0)=>tone(760,.14,{at,v:.75,slide:1.6}),
+    send:(at=0)=>tone(980,.12,{at,v:.6,slide:.62}),
+    ping:(at=0,k=0)=>tone(1180+k*90,.32,{at,v:.45}),
+    tick:(at=0)=>tone(2200,.035,{at,v:.45,type:'square'}),
+    count:()=>{const n=performance.now();if(n-lastCount<55)return;lastCount=n;tone(1600+Math.random()*500,.03,{v:.32,type:'square'})},
+    soft:(at=0)=>tone(420,.2,{at,v:.45,type:'triangle'}),
+    error:(at=0)=>{tone(196,.32,{at,v:.4,type:'sawtooth',slide:.85});tone(165,.4,{at:at+.16,v:.34,type:'sawtooth',slide:.85})},
+    bass:(at=0)=>tone(68,1.4,{at,v:.9,slide:.7}),
+    rise:(at=0,d=1.6)=>tone(220,d,{at,v:.32,slide:4,type:'triangle',att:.3}),
+    sparkle:(at=0,n=6)=>{for(let i=0;i<n;i++)tone(1400+((i*7)%6)*220,.35,{at:at+i*.09,v:.22})}
   };
   // звук каждого слайда: [секунды после входа, эффект, аргумент]
   const CUES={
@@ -1093,7 +1099,8 @@ const SND=(function(){
   function voice(){const v=document.getElementById('kgVoice');if(!v||!on)return;v.volume=.4;v.currentTime=0;v.play().catch(()=>{});
     const p=document.getElementById('kgPlay');if(p){p.classList.add('on');v.onended=()=>p.classList.remove('on')}}
   function toggle(){on=!on;if(!on){tm.forEach(clearTimeout);const v=document.getElementById('kgVoice');if(v)v.pause()}else A();return on}
-  return {S,enter,voice,toggle,wake:A,get on(){return on}};
+  function level(){if(!an)return 0;const d=new Float32Array(an.fftSize);an.getFloatTimeDomainData(d);let m=0;for(const x of d)m=Math.max(m,Math.abs(x));return m}
+  return {S,enter,voice,toggle,wake:A,level,get on(){return on},get state(){return ac?ac.state:'нет'}};
 })();
 
 /* ================= навигация ================= */
@@ -1125,7 +1132,7 @@ const SND=(function(){
     root.querySelectorAll('[data-count]').forEach(el=>{
       const to=+el.dataset.count,sf=el.dataset.suffix||'',f=n=>fmt(n)+sf;if(instant){el.textContent=f(to);return}
       const dur=+(el.dataset.dur||8000),t0=performance.now()+700;el.textContent='0'+sf;const id=enterT;
-      (function step(t){const p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,2);el.textContent=f(to*e);
+      (function step(t){const p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,2);const tx=f(to*e);if(tx!==el.textContent&&p>0&&p<1&&!isStatic)SND.S.count();el.textContent=tx;
         if(p<1&&root.classList.contains('active')&&id===enterT)requestAnimationFrame(step);else if(id===enterT)el.textContent=f(to)})(t0)});
   }
   const MID=5; // бот сам написал второй раз
@@ -1210,10 +1217,11 @@ const SND=(function(){
     else if('nNтТ'.includes(k))document.getElementById('notesPanel').classList.toggle('on');
     else if('bBиИ.'.includes(k))document.getElementById('black').classList.toggle('on');
     else if('rRкК'.includes(k))go(cur,true);
-    else if('mMьЬ'.includes(k)){const o=SND.toggle();const hn=document.getElementById('hint');hn.textContent=o?'Звук включён':'Звук выключен';hn.classList.remove('hide');setTimeout(()=>hn.classList.add('hide'),1400)}
+    else if('mMьЬ'.includes(k)){const o=SND.toggle();const sb=document.getElementById('sndBtn');sb.textContent=o?'🔊':'🔇';sb.classList.toggle('off',!o);if(o)SND.S.chime();const hn=document.getElementById('hint');hn.textContent=o?'Звук включён':'Звук выключен';hn.classList.remove('hide');setTimeout(()=>hn.classList.add('hide'),1400)}
     else if('vVмМ'.includes(k))SND.voice();
   });
-  addEventListener('pointerdown',()=>SND.wake(),{once:true});addEventListener('keydown',()=>SND.wake(),{once:true});
+  addEventListener('pointerdown',()=>SND.wake(),{once:true});
+  const sb=document.getElementById('sndBtn');sb.addEventListener('click',e=>{e.stopPropagation();const o=SND.toggle();sb.textContent=o?'🔊':'🔇';sb.classList.toggle('off',!o);if(o)SND.S.chime()});addEventListener('keydown',()=>SND.wake(),{once:true});
   stage.addEventListener('click',e=>{if(e.clientX<innerWidth*.25)go(cur-1);else go(cur+1)});
   document.getElementById('black').addEventListener('click',()=>document.getElementById('black').classList.remove('on'));
 
