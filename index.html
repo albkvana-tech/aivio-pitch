@@ -1040,7 +1040,7 @@ const FX=(function(){
 
 /* ================= звук: тихие синтезированные эффекты, M — вкл/выкл ================= */
 const SND=(function(){
-  let ac=null,master=null,on=true;const VOL=.16;
+  let ac=null,master=null,on=true;const VOL=.55;
   function A(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ac=new AC();master=ac.createGain();master.gain.value=VOL;
       const cp=ac.createDynamicsCompressor();cp.threshold.value=-24;master.connect(cp);cp.connect(ac.destination)}
     if(ac.state==='suspended')ac.resume();return ac}
