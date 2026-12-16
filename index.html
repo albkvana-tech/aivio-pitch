@@ -1039,7 +1039,7 @@ const FX=(function(){
 
 /* ================= звук: тихие синтезированные эффекты, M — вкл/выкл ================= */
 const SND=(function(){
-  let ac=null,master=null,on=true;const VOL=.55;
+  let ac=null,master=null,on=true;const VOL=.4;
   function A(){if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ac=new AC();master=ac.createGain();master.gain.value=VOL;
       const cp=ac.createDynamicsCompressor();cp.threshold.value=-24;master.connect(cp);cp.connect(ac.destination)}
     if(ac.state==='suspended')ac.resume();return ac}
@@ -1090,7 +1090,7 @@ const SND=(function(){
     if(instant||!on)return;S.whoosh(0);
     (CUES[id]||[]).forEach(([s,k,x])=>tm.push(setTimeout(()=>S[k](0,x),s*1000)));
     if(id==='media'&&v)tm.push(setTimeout(()=>voice(),1000))}
-  function voice(){const v=document.getElementById('kgVoice');if(!v||!on)return;v.volume=.75;v.currentTime=0;v.play().catch(()=>{});
+  function voice(){const v=document.getElementById('kgVoice');if(!v||!on)return;v.volume=.4;v.currentTime=0;v.play().catch(()=>{});
     const p=document.getElementById('kgPlay');if(p){p.classList.add('on');v.onended=()=>p.classList.remove('on')}}
   function toggle(){on=!on;if(!on){tm.forEach(clearTimeout);const v=document.getElementById('kgVoice');if(v)v.pause()}else A();return on}
   return {S,enter,voice,toggle,wake:A,get on(){return on}};
